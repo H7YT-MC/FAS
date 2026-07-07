@@ -169,6 +169,14 @@
         color: #555;
     }
 
+    /* SAI警告用スタイル */
+    .sai-alert {
+        color: #e74c3c;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-top: 4px;
+    }
+
     /* 入手ボタン */
     .btn-download {
         background: #0071e3;
@@ -213,6 +221,7 @@
                     <div class="app-meta">
                         <h3>Minecraft Bedrock Edition</h3>
                         <p>シミュレーション • ver 1.26.30</p>
+                        <div class="sai-alert">※導入にはSAIが必要です</div>
                     </div>
                 </div>
                 <a href="https://drive.google.com/file/d/15OmGGNW05DiQUSche3HHTXZeLXJJp72Z/view?usp=sharing" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
@@ -223,6 +232,7 @@
                     <div class="app-meta">
                         <h3>Chromium</h3>
                         <p>ブラウザ • v124.0</p>
+                        <div class="sai-alert">※導入にはSAIが必要です</div>
                     </div>
                 </div>
                 <a href="https://drive.google.com/file/d/1qrbHeUX6iRexiAY1IxFgs01J34tl6exn/view?usp=drivesdk" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
@@ -239,6 +249,7 @@
                     <div class="app-meta">
                         <h3>Geometry Dash Payedition</h3>
                         <p>アーケード • v2.2.1</p>
+                        <div class="sai-alert">※導入にはSAIが必要です</div>
                     </div>
                 </div>
                 <a href="https://drive.google.com/file/d/1q4OAPtOdy2ZqqsKu18cKHBvBO-AEXg1d/view?usp=sharing" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
@@ -249,6 +260,7 @@
                     <div class="app-meta">
                         <h3>fralialcliant</h3>
                         <p>ゲームツール • v1.0.0</p>
+                        <div class="sai-alert">※導入にはSAIが必要です</div>
                     </div>
                 </div>
                 <a href="https://drive.google.com/file/d/1ivv7Fh67MUOjLNRLctGF9FomAJYsY2Xl/view?usp=drivesdk" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
@@ -259,6 +271,7 @@
                     <div class="app-meta">
                         <h3>MJ launcher</h3>
                         <p>ユーティリティ • v1.2.0</p>
+                        <div class="sai-alert">※導入にはSAIが必要です</div>
                     </div>
                 </div>
                 <a href="https://drive.google.com/file/d/18GI8zjWH-AdoIH8KKvYbYVXpJ5Bag1Jx/view?usp=drivesdk" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
@@ -268,43 +281,12 @@
 </div>
 
 <script>
-    // 全5種類のアプリが登録された検索データベース
     const appDatabase = [
-        {
-            name: "Minecraft Bedrock Edition",
-            category: "シミュレーション • ver 1.26.30",
-            iconBg: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
-            link: "https://drive.google.com/file/d/15OmGGNW05DiQUSche3HHTXZeLXJJp72Z/view?usp=sharing",
-            keywords: ["minecraft", "bedrock", "edition", "mine", "craft", "マイクラ", "マインクラフト", "統合版", "ブロック"]
-        },
-        {
-            name: "Chromium",
-            category: "ブラウザ • v124.0",
-            iconBg: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-            link: "https://drive.google.com/file/d/1qrbHeUX6iRexiAY1IxFgs01J34tl6exn/view?usp=drivesdk",
-            keywords: ["chromium", "chrome", "クロミウム", "クローム", "ブラウザ", "ネット"]
-        },
-        {
-            name: "Geometry Dash Payedition",
-            category: "アーケード • v2.2.1",
-            iconBg: "linear-gradient(135deg, #2b5876 0%, #4e4376 100%)",
-            link: "https://drive.google.com/file/d/1q4OAPtOdy2ZqqsKu18cKHBvBO-AEXg1d/view?usp=sharing",
-            keywords: ["geometry", "dash", "payedition", "geo", "リズム", "死にゲー", "ジオメトリ"]
-        },
-        {
-            name: "fralialcliant",
-            category: "ゲームツール • v1.0.0",
-            iconBg: "linear-gradient(135deg, #f857a6 0%, #ff5858 100%)",
-            link: "https://drive.google.com/file/d/1ivv7Fh67MUOjLNRLctGF9FomAJYsY2Xl/view?usp=drivesdk",
-            keywords: ["fralialcliant", "fralial", "client", "クライアント", "ゲームツール"]
-        },
-        {
-            name: "MJ launcher",
-            category: "ユーティリティ • v1.2.0",
-            iconBg: "linear-gradient(135deg, #f6d365 0%, #fda085 100%)",
-            link: "https://drive.google.com/file/d/18GI8zjWH-AdoIH8KKvYbYVXpJ5Bag1Jx/view?usp=drivesdk",
-            keywords: ["mj", "launcher", "ランチャー", "ユーティリティ", "起動"]
-        }
+        { name: "Minecraft Bedrock Edition", category: "シミュレーション • ver 1.26.30", iconBg: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)", link: "https://drive.google.com/file/d/15OmGGNW05DiQUSche3HHTXZeLXJJp72Z/view?usp=sharing", keywords: ["minecraft", "bedrock", "edition", "マイクラ"] },
+        { name: "Chromium", category: "ブラウザ • v124.0", iconBg: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)", link: "https://drive.google.com/file/d/1qrbHeUX6iRexiAY1IxFgs01J34tl6exn/view?usp=drivesdk", keywords: ["chromium", "chrome", "ブラウザ"] },
+        { name: "Geometry Dash Payedition", category: "アーケード • v2.2.1", iconBg: "linear-gradient(135deg, #2b5876 0%, #4e4376 100%)", link: "https://drive.google.com/file/d/1q4OAPtOdy2ZqqsKu18cKHBvBO-AEXg1d/view?usp=sharing", keywords: ["geometry", "dash", "リズム"] },
+        { name: "fralialcliant", category: "ゲームツール • v1.0.0", iconBg: "linear-gradient(135deg, #f857a6 0%, #ff5858 100%)", link: "https://drive.google.com/file/d/1ivv7Fh67MUOjLNRLctGF9FomAJYsY2Xl/view?usp=drivesdk", keywords: ["fralialcliant", "client"] },
+        { name: "MJ launcher", category: "ユーティリティ • v1.2.0", iconBg: "linear-gradient(135deg, #f6d365 0%, #fda085 100%)", link: "https://drive.google.com/file/d/18GI8zjWH-AdoIH8KKvYbYVXpJ5Bag1Jx/view?usp=drivesdk", keywords: ["mj", "launcher", "起動"] }
     ];
 
     const searchInput = document.getElementById('searchInput');
@@ -313,18 +295,12 @@
 
     searchInput.addEventListener('input', (e) => {
         const query = e.target.value.toLowerCase().trim();
-
         if (query === "") {
             suggestionsPanel.classList.remove('show');
             setTimeout(() => { suggestionsPanel.style.display = 'none'; }, 300);
             return;
         }
-
-        const filteredApps = appDatabase.filter(app => {
-            return app.name.toLowerCase().includes(query) || 
-                   app.keywords.some(keyword => keyword.includes(query));
-        });
-
+        const filteredApps = appDatabase.filter(app => app.name.toLowerCase().includes(query) || app.keywords.some(k => k.includes(query)));
         if (filteredApps.length > 0) {
             searchResults.innerHTML = filteredApps.map(app => `
                 <div class="card" style="margin-bottom: 10px; background: rgba(255,255,255,0.6);">
@@ -333,18 +309,14 @@
                         <div class="app-meta">
                             <h3>${app.name}</h3>
                             <p>${app.category}</p>
+                            <div class="sai-alert">※導入にはSAIが必要です</div>
                         </div>
                     </div>
                     <a href="${app.link}" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
                 </div>
             `).join('');
-
             suggestionsPanel.style.display = 'block';
             setTimeout(() => { suggestionsPanel.classList.add('show'); }, 10);
-        } else {
-            searchResults.innerHTML = '<p style="padding-left:10px; color:#666; font-size:0.9rem;">一致するアプリが見つかりません</p>';
-            suggestionsPanel.style.display = 'block';
-            suggestionsPanel.classList.add('show');
         }
     });
 
