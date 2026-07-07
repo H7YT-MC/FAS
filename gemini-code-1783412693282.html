@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free.APKStore</title>
+<style>
+    /* 全体設定（デザイン維持） */
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #1c1c1e;
+        padding-bottom: 60px;
+    }
+
+    /* メインコンテナ */
+    .main-container {
+        width: 90%;
+        max-width: 800px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* タイトル */
+    .site-title {
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-top: 60px;
+        margin-bottom: 25px;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    /* 検索セクション */
+    .search-wrapper {
+        width: 100%;
+        position: relative;
+        z-index: 100;
+        margin-bottom: 40px;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 18px 25px;
+        font-size: 1.1rem;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        outline: none;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    }
+
+    /* リアルタイム検索候補パネル */
+    .suggestions-panel {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        padding: 15px;
+        text-align: left;
+        display: none;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .suggestions-panel.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .panel-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #555;
+        margin: 5px 0 12px 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* セクション共通 */
+    .content-section {
+        width: 100%;
+        margin-bottom: 35px;
+        text-align: left;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-left: 5px;
+        color: #1c1c1e;
+    }
+
+    /* グリッドレイアウト */
+    .app-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        width: 100%;
+    }
+
+    /* アプリカード */
+    .card {
+        background: rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 20px;
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        transition: all 0.25s ease;
+    }
+
+    .card:hover {
+        background: rgba(255, 255, 255, 0.75);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .app-info {
+        display: flex;
+        align-items: center;
+    }
+
+    /* アイコン */
+    .app-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 13px;
+        margin-right: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .app-meta h3 {
+        margin: 0 0 4px 0;
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+
+    .app-meta p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: #555;
+    }
+
+    /* 入手ボタン */
+    .btn-download {
+        background: #0071e3;
+        color: white;
+        padding: 10px 18px;
+        text-decoration: none;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: background 0.2s, transform 0.1s;
+        white-space: nowrap;
+    }
+
+    .btn-download:hover { background: #005bb5; }
+    .btn-download:active { transform: scale(0.97); }
+
+    @media (max-width: 600px) {
+        .app-grid { grid-template-columns: 1fr; }
+        .card { padding: 15px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="main-container">
+    <h1 class="site-title">Free.APKStore</h1>
+    
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" class="search-input" placeholder="アプリ名やキーワードを入力...">
+        <div id="suggestionsPanel" class="suggestions-panel">
+            <div class="panel-title">関連度の高いアプリ</div>
+            <div id="searchResults"></div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <div class="section-title">おすすめのアプリ</div>
+        <div class="app-grid">
+            <div class="card">
+                <div class="app-info">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);"></div>
+                    <div class="app-meta">
+                        <h3>Minecraft Bedrock Edition</h3>
+                        <p>シミュレーション • ver 1.26.30</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/15OmGGNW05DiQUSche3HHTXZeLXJJp72Z/view?usp=sharing" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
+            </div>
+            <div class="card">
+                <div class="app-info">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="app-meta">
+                        <h3>Chromium</h3>
+                        <p>ブラウザ • v124.0</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1qrbHeUX6iRexiAY1IxFgs01J34tl6exn/view?usp=drivesdk" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <div class="section-title">最近追加されたアプリ</div>
+        <div class="app-grid">
+            <div class="card">
+                <div class="app-info">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);"></div>
+                    <div class="app-meta">
+                        <h3>Geometry Dash Payedition</h3>
+                        <p>アーケード • v2.2.1</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1q4OAPtOdy2ZqqsKu18cKHBvBO-AEXg1d/view?usp=sharing" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
+            </div>
+            <div class="card">
+                <div class="app-info">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #f857a6 0%, #ff5858 100%);"></div>
+                    <div class="app-meta">
+                        <h3>fralialcliant</h3>
+                        <p>ゲームツール • v1.0.0</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1ivv7Fh67MUOjLNRLctGF9FomAJYsY2Xl/view?usp=drivesdk" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
+            </div>
+            <div class="card">
+                <div class="app-info">
+                    <div class="app-icon" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);"></div>
+                    <div class="app-meta">
+                        <h3>MJ launcher</h3>
+                        <p>ユーティリティ • v1.2.0</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/18GI8zjWH-AdoIH8KKvYbYVXpJ5Bag1Jx/view?usp=drivesdk" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 全5種類のアプリが登録された検索データベース
+    const appDatabase = [
+        {
+            name: "Minecraft Bedrock Edition",
+            category: "シミュレーション • ver 1.26.30",
+            iconBg: "linear-gradient(135deg, #11998e 0%, #38ef7d 100%)",
+            link: "https://drive.google.com/file/d/15OmGGNW05DiQUSche3HHTXZeLXJJp72Z/view?usp=sharing",
+            keywords: ["minecraft", "bedrock", "edition", "mine", "craft", "マイクラ", "マインクラフト", "統合版", "ブロック"]
+        },
+        {
+            name: "Chromium",
+            category: "ブラウザ • v124.0",
+            iconBg: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+            link: "https://drive.google.com/file/d/1qrbHeUX6iRexiAY1IxFgs01J34tl6exn/view?usp=drivesdk",
+            keywords: ["chromium", "chrome", "クロミウム", "クローム", "ブラウザ", "ネット"]
+        },
+        {
+            name: "Geometry Dash Payedition",
+            category: "アーケード • v2.2.1",
+            iconBg: "linear-gradient(135deg, #2b5876 0%, #4e4376 100%)",
+            link: "https://drive.google.com/file/d/1q4OAPtOdy2ZqqsKu18cKHBvBO-AEXg1d/view?usp=sharing",
+            keywords: ["geometry", "dash", "payedition", "geo", "リズム", "死にゲー", "ジオメトリ"]
+        },
+        {
+            name: "fralialcliant",
+            category: "ゲームツール • v1.0.0",
+            iconBg: "linear-gradient(135deg, #f857a6 0%, #ff5858 100%)",
+            link: "https://drive.google.com/file/d/1ivv7Fh67MUOjLNRLctGF9FomAJYsY2Xl/view?usp=drivesdk",
+            keywords: ["fralialcliant", "fralial", "client", "クライアント", "ゲームツール"]
+        },
+        {
+            name: "MJ launcher",
+            category: "ユーティリティ • v1.2.0",
+            iconBg: "linear-gradient(135deg, #f6d365 0%, #fda085 100%)",
+            link: "https://drive.google.com/file/d/18GI8zjWH-AdoIH8KKvYbYVXpJ5Bag1Jx/view?usp=drivesdk",
+            keywords: ["mj", "launcher", "ランチャー", "ユーティリティ", "起動"]
+        }
+    ];
+
+    const searchInput = document.getElementById('searchInput');
+    const suggestionsPanel = document.getElementById('suggestionsPanel');
+    const searchResults = document.getElementById('searchResults');
+
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+
+        if (query === "") {
+            suggestionsPanel.classList.remove('show');
+            setTimeout(() => { suggestionsPanel.style.display = 'none'; }, 300);
+            return;
+        }
+
+        const filteredApps = appDatabase.filter(app => {
+            return app.name.toLowerCase().includes(query) || 
+                   app.keywords.some(keyword => keyword.includes(query));
+        });
+
+        if (filteredApps.length > 0) {
+            searchResults.innerHTML = filteredApps.map(app => `
+                <div class="card" style="margin-bottom: 10px; background: rgba(255,255,255,0.6);">
+                    <div class="app-info">
+                        <div class="app-icon" style="background: ${app.iconBg};"></div>
+                        <div class="app-meta">
+                            <h3>${app.name}</h3>
+                            <p>${app.category}</p>
+                        </div>
+                    </div>
+                    <a href="${app.link}" class="btn-download" target="_blank" rel="noopener noreferrer">入手</a>
+                </div>
+            `).join('');
+
+            suggestionsPanel.style.display = 'block';
+            setTimeout(() => { suggestionsPanel.classList.add('show'); }, 10);
+        } else {
+            searchResults.innerHTML = '<p style="padding-left:10px; color:#666; font-size:0.9rem;">一致するアプリが見つかりません</p>';
+            suggestionsPanel.style.display = 'block';
+            suggestionsPanel.classList.add('show');
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !suggestionsPanel.contains(e.target)) {
+            suggestionsPanel.classList.remove('show');
+            setTimeout(() => { suggestionsPanel.style.display = 'none'; }, 300);
+        }
+    });
+</script>
+
+</body>
+</html>
